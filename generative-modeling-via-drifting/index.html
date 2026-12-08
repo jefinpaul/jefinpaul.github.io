@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Generative Modeling via Drifting: A Paper Summary</title>
   <meta name="description" content="A summary of 'Generative Modeling via Drifting' (Deng, Li, Li, Du and He, 2026): one-step image generation by moving the iteration from inference to training." />
-  <meta name="author" content="Jefin Paul" />
   <link rel="stylesheet" href="style.css" />
   <script>
     window.MathJax = {
@@ -21,11 +20,10 @@
     <header>
     <h1>Generative Modeling via Drifting: A Paper Summary</h1>
     <p class="subtitle">One-step image generation, by moving the iteration from inference to training.</p>
-    <p class="byline">Jefin Paul · December 2026</p>
   </header>
 
   <p>
-    I have tried to summarise the paper
+    This is a summary of the paper
     <a href="https://arxiv.org/abs/2602.04770">Generative Modeling via Drifting</a>
     by Mingyang Deng, He Li, Tianhong Li, Yilun Du and Kaiming He (MIT and Harvard, February 2026).
     The paper introduces a method called <em>drifting</em>, where the model produces its output in a single step at inference.
@@ -39,7 +37,7 @@
       <li><a href="#method">The method, step by step</a></li>
       <li><a href="#experiments">Experiments</a></li>
       <li><a href="#closing">Closing thoughts</a></li>
-      <li><a href="#references">References and figure credits</a></li>
+      <li><a href="#references">References</a></li>
     </ol>
   </div>
 
@@ -75,10 +73,10 @@
             <text x="540" y="226" font-size="13" fill="#5b5670">tells real from generated</text>
           </g>
         </svg>
-      <figcaption>A GAN. My own redrawing, after the diagram in Hugh Harvey's article “FAKE VIEWS! Synthetic medical images for machine learning” [2].</figcaption>
+      <figcaption>A GAN.</figcaption>
     </figure>
     <p>
-      A GAN has two networks, a generator G and a discriminator D. The generator takes random noise and tries to create an image that looks as realistic as possible. The discriminator's job is to tell whether an image is real or was made by the generator. So G and D compete with each other during training. Once training is done, generating an image is one forward pass of G.
+      A GAN [2] has two networks, a generator G and a discriminator D. The generator takes random noise and tries to create an image that looks as realistic as possible. The discriminator's job is to tell whether an image is real or was made by the generator. So G and D compete with each other during training. Once training is done, generating an image is one forward pass of G.
     </p>
     <p>
       This competition is also the weak point. The discriminator can become too good and easily identify every generated image as fake, and then the generator gets little useful signal to learn from. Or the generator finds a few images that fool the discriminator and keeps producing very similar images again and again. This is called <strong>mode collapse</strong>: the generator does not cover the full diversity of the training distribution.
@@ -109,10 +107,10 @@
             <text x="320" y="204">Forward process (fixed): adding noise</text>
           </g>
         </svg>
-      <figcaption>Forward and reverse process of a diffusion model. My own redrawing, after a figure by Vizuara AI [3].</figcaption>
+      <figcaption>Forward and reverse process of a diffusion model.</figcaption>
     </figure>
     <p>
-      This is where diffusion comes in. During training we take a real image, add a random amount of Gaussian noise, give the noisy image and the noise level to a network, and train it to predict the noise. There is no discriminator to compete with, so training is stable and the model covers the data distribution well.
+      This is where diffusion [3] comes in. During training we take a real image, add a random amount of Gaussian noise, give the noisy image and the noise level to a network, and train it to predict the noise. There is no discriminator to compete with, so training is stable and the model covers the data distribution well.
     </p>
     <p>
       To generate, we start from pure noise and remove a little of it at each step, using the network's prediction, until an image is left. That takes many steps.
@@ -141,10 +139,10 @@
             <text x="90" y="222">noise, t = 0</text><text x="562" y="222">data, t = 1</text><text x="325" y="222" fill="#5b3fa8">the network predicts the velocity along each path</text>
           </g>
         </svg>
-      <figcaption>Flow matching carries noise samples to data samples along chosen paths. My own redrawing, after a figure in “An introduction to Flow Matching”, Cambridge MLG Blog [4].</figcaption>
+      <figcaption>Flow matching carries noise samples to data samples along chosen paths.</figcaption>
     </figure>
     <p>
-      Flow matching is similar, but instead of the noise the network predicts a <strong>velocity</strong>: the direction in which a sample should move to get from noise to data. Sampling then follows this velocity in small steps:
+      Flow matching [4] is similar, but instead of the noise the network predicts a <strong>velocity</strong>: the direction in which a sample should move to get from noise to data. Sampling then follows this velocity in small steps:
     </p>
     <div class="math">\[ x_{t+\Delta t} = x_t + v_\theta(x_t, t)\,\Delta t \]</div>
     <p>
@@ -183,7 +181,7 @@
     <h2>The method, step by step</h2>
     <figure>
       <img src="img/method-overview.png" alt="Training: noise goes through the generator to a generated latent, then a ResNet feature extractor; real images go through a VAE encoder to real latents, then the same feature extractor; both feed the drift V, which feeds the loss, which updates the generator. Inference: noise goes through the generator and a VAE decoder to an image." />
-      <figcaption>The whole method in one picture. My own diagram, based on Deng et al. (2026) [1]. Blue: trained. Green: pretrained and frozen. Orange: computed at every training step. Grey: data.</figcaption>
+      <figcaption>The whole method in one picture. Blue: trained. Green: pretrained and frozen. Orange: computed at every training step. Grey: data.</figcaption>
     </figure>
     <p>
       The top half is training and the bottom half is inference. Only the generator \(f_\theta\) is trained. I will go through the picture one part at a time.
@@ -357,29 +355,13 @@
 
   <!-- ============ REFERENCES ============ -->
   <section class="part" id="references">
-        <h2>References and figure credits</h2>
+    <h2>References</h2>
     <ol class="refs">
-      <li>
-        Mingyang Deng, He Li, Tianhong Li, Yilun Du and Kaiming He. <em>Generative Modeling via Drifting.</em> arXiv:2602.04770v2, February 2026.
-        <a href="https://arxiv.org/abs/2602.04770">arxiv.org/abs/2602.04770</a> ·
-        <a href="https://lambertae.github.io/projects/drifting">project page</a>.<br />
-        Figures 1, 2, 3, 4 and 7 and the numbers from Tables 5 and 6 in this post are taken from this paper. All equations follow the paper's notation.
-      </li>
-      <li>
-        Hugh Harvey. <em>FAKE VIEWS! Synthetic medical images for machine learning.</em> TDS Archive, Medium.<br />
-        Source of the GAN diagram I first used. The GAN diagram in this post is my own redrawing of the same idea.
-      </li>
-      <li>
-        Vizuara AI. <em>Vizuara AI Pods: Learn AI from First Principles.</em><br />
-        Source of the forward and reverse diffusion figure I first used. The diffusion diagram in this post is my own redrawing of the same idea.
-      </li>
-      <li>
-        Tor Fjelde, Emile Mathieu and Vincent Dutordoir. <em>An introduction to Flow Matching.</em> Cambridge MLG Blog, January 2024.
-        <a href="https://mlg.eng.cam.ac.uk/blog/2024/01/20/flow-matching.html">mlg.eng.cam.ac.uk/blog/2024/01/20/flow-matching.html</a><br />
-        Source of the flow matching figure I first used. The flow matching diagram in this post is my own redrawing of the same idea.
-      </li>
+      <li>Mingyang Deng, He Li, Tianhong Li, Yilun Du and Kaiming He. <em>Generative Modeling via Drifting.</em> arXiv:2602.04770v2, February 2026. <a href="https://arxiv.org/abs/2602.04770">arxiv.org/abs/2602.04770</a> · <a href="https://lambertae.github.io/projects/drifting">project page</a></li>
+      <li>Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville and Yoshua Bengio. <em>Generative Adversarial Nets.</em> NeurIPS 2014. <a href="https://arxiv.org/abs/1406.2661">arxiv.org/abs/1406.2661</a></li>
+      <li>Jonathan Ho, Ajay Jain and Pieter Abbeel. <em>Denoising Diffusion Probabilistic Models.</em> NeurIPS 2020. <a href="https://arxiv.org/abs/2006.11239">arxiv.org/abs/2006.11239</a></li>
+      <li>Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel and Matt Le. <em>Flow Matching for Generative Modeling.</em> ICLR 2023. <a href="https://arxiv.org/abs/2210.02747">arxiv.org/abs/2210.02747</a></li>
     </ol>
-    <p class="small">The method diagrams (overview, steps 1 to 4 and inference) are my own, drawn from the description in [1].</p>
   </section>
 
   <footer>
