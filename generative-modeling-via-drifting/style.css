@@ -1,0 +1,194 @@
+/* Generative Modeling via Drifting: paper summary
+   Plain, text-first layout on a lavender graph-paper background. */
+
+:root {
+  --bg: #e6e6fa;            /* lavender */
+  --grid: #d3d0f0;          /* grid lines, a step darker than the background */
+  --ink: #1d1a2b;
+  --muted: #5b5670;
+  --accent: #5b3fa8;
+  --card: #fbfaff;
+  --rule: #1d1a2b;
+  --note: #f1edff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* ---------- header ---------- */
+
+.site-nav {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+.site-nav .sep { color: var(--muted); padding: 0 0.35rem; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { background: #d9d2f7; }
+
+h1 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+  letter-spacing: -0.01em;
+}
+.subtitle { font-size: 1.15rem; color: var(--muted); margin: 0 0 0.4rem; }
+.byline {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 2rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 0.8rem;
+}
+h3 {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 2.2rem 0 0.7rem;
+}
+
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin-bottom: 0.35rem; }
+
+.toc {
+  background: var(--card);
+  border: 2px solid var(--rule);
+  padding: 1rem 1.25rem;
+  margin: 0 0 3rem;
+}
+.toc p { font-weight: bold; margin-bottom: 0.4rem; }
+.toc ol { margin: 0; font-size: 0.95rem; }
+
+/* ---------- one section per slide ---------- */
+
+.part { margin: 0 0 3.5rem; }
+.part > h2 { border-bottom: 2px solid var(--rule); padding-bottom: 0.3rem; margin-bottom: 1.1rem; }
+figure.narrow { max-width: 24rem; margin-left: auto; margin-right: auto; }
+
+.eyebrow {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+
+/* the slide's own content, kept as it was presented */
+.card {
+  background: var(--card);
+  border: 2px solid var(--rule);
+  box-shadow: 6px 6px 0 var(--rule);
+  padding: 1.25rem 1.4rem 0.6rem;
+  margin: 0 0 1.5rem;
+}
+.card > :last-child { margin-bottom: 0.8rem; }
+.card h4 {
+  font-size: 1rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.card h4:first-child { margin-top: 0; }
+
+/* the explanation that follows each slide */
+.explain {
+  border-left: 4px solid var(--accent);
+  padding: 0.1rem 0 0.1rem 1.1rem;
+}
+.explain h3 { margin-top: 0; }
+.explain > :last-child { margin-bottom: 0; }
+
+figure { margin: 1rem 0 1.2rem; }
+figure img, figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #c9c4e6;
+}
+figcaption {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+
+.flow {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.4rem 0 1rem;
+}
+.flow span.box {
+  border: 1.5px solid var(--rule);
+  background: var(--note);
+  padding: 0.15rem 0.55rem;
+}
+
+.math { overflow-x: auto; overflow-y: hidden; margin: 0.4rem 0 1rem; }
+
+.table-wrap { overflow-x: auto; margin: 0.6rem 0 1.1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #c9c4e6; }
+th { border-bottom: 2px solid var(--rule); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.ours td { font-weight: bold; background: var(--note); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 0 0 1rem; }
+.stats div { border: 1.5px solid var(--rule); background: var(--note); padding: 0.6rem 0.8rem; }
+.stats b { display: block; font-size: 1.8rem; line-height: 1.1; }
+.stats span { font-size: 0.8rem; color: var(--muted); }
+
+.small { font-size: 0.85rem; color: var(--muted); }
+
+.refs { font-size: 0.92rem; }
+.refs li { margin-bottom: 0.7rem; }
+
+footer {
+  border-top: 2px solid var(--rule);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  h1 { font-size: 1.8rem; }
+  .two-up, .stats { grid-template-columns: 1fr; }
+  .toc ol { columns: 1; }
+  .card { padding: 1rem 1rem 0.4rem; box-shadow: 4px 4px 0 var(--rule); }
+}
