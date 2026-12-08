@@ -36,7 +36,6 @@
       <li><a href="#idea">The main idea</a></li>
       <li><a href="#method">The method, step by step</a></li>
       <li><a href="#experiments">Experiments</a></li>
-      <li><a href="#closing">Closing thoughts</a></li>
       <li><a href="#references">References</a></li>
     </ol>
   </div>
@@ -184,7 +183,7 @@
       <figcaption>The whole method in one picture. Blue: trained. Green: pretrained and frozen. Orange: computed at every training step. Grey: data.</figcaption>
     </figure>
     <p>
-      The top half is training and the bottom half is inference. Only the generator \(f_\theta\) is trained. I will go through the picture one part at a time.
+      The top half is training and the bottom half is inference. Only the generator \(f_\theta\) is trained. We will go through the picture one part at a time.
     </p>
 
     <h3>Step 1: the generator turns noise into a sample</h3>
@@ -214,7 +213,7 @@
     </p>
     <div class="math">\[ \phi(x), \quad \phi(y^{+}), \quad \phi(y^{-}) \]</div>
     <p>
-      One thing I found interesting is that, on top of the latents, they add a feature extractor \(\phi\), a ResNet. Generated and real latents both go through it, and the comparison between samples happens on these features, because the raw distance between two latents says little about how similar the images are.
+      On top of the latents, they add a feature extractor \(\phi\), a ResNet. Generated and real latents both go through it, and the comparison between samples happens on these features, because the raw distance between two latents says little about how similar the images are.
     </p>
     <p>
       Both the VAE and the ResNet are pretrained and frozen. The ResNet is not trained together with the generator. It was trained beforehand on latents with self-supervision, and it is only used during training.
@@ -342,14 +341,6 @@
     </div>
     <p>
       So with one step it is about as good as the 100-step policy: better on some tasks and a little worse on others.
-    </p>
-  </section>
-
-  <!-- ============ CLOSING ============ -->
-  <section class="part" id="closing">
-    <h2>Closing thoughts</h2>
-    <p>
-      I found this an interesting paper because it could be useful wherever faster inference is needed. The open question for me is quality: one step is clearly more efficient, but whether the results are really as good as the best multi-step models is not settled yet.
     </p>
   </section>
 
